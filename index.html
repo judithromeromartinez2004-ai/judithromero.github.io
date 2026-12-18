@@ -1,0 +1,2528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica y codificación UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- Metaetiqueta viewport para adaptación fluida en móvil, tablet y ordenador -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Challenge Quest</title>
+
+    <!-- Estilos CSS 100% integrados (sin librerías ni fuentes externas) -->
+    <style>
+        /* =========================================================
+           1. VARIABLES DE DISEÑO (ESTÉTICA CONCURSO / AVENTURA)
+           ========================================================= */
+        :root {
+            /* Fondo colorido y alegre estilo concurso de aventura */
+            --bg-top: #38bdf8;
+            --bg-mid: #6366f1;
+            --bg-bottom: #7c3aed;
+            --bg-pattern: rgba(255, 255, 255, 0.08);
+
+            /* Superficies y tipografía */
+            --card-bg: #ffffff;
+            --card-soft: #f1f5f9;
+            --card-border: rgba(255, 255, 255, 0.8);
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --text-subtle: #64748b;
+            --hud-bg: rgba(15, 23, 42, 0.48);
+            --hud-border: rgba(255, 255, 255, 0.25);
+
+            /* Botones 3D táctiles */
+            --gold-1: #fde047;
+            --gold-2: #f59e0b;
+            --gold-lip: #b45309;
+            --gold-ink: #451a03;
+
+            --emerald-1: #34d399;
+            --emerald-2: #10b981;
+            --emerald-lip: #047857;
+            --emerald-soft: #ecfdf5;
+            --emerald-border: #6ee7b7;
+            --emerald-text: #065f46;
+
+            --coral-1: #fb7185;
+            --coral-2: #f43f5e;
+            --coral-lip: #be123c;
+            --coral-soft: #fff1f2;
+            --coral-border: #fda4af;
+            --coral-text: #9f1239;
+
+            --indigo-1: #818cf8;
+            --indigo-2: #4f46e5;
+            --indigo-lip: #312e81;
+
+            /* Paleta distintiva para los 4 botones de opción A/B/C/D */
+            --opt-a: #0284c7;
+            --opt-a-soft: #e0f2fe;
+            --opt-b: #7c3aed;
+            --opt-b-soft: #ede9fe;
+            --opt-c: #d97706;
+            --opt-c-soft: #fef3c7;
+            --opt-d: #0d9488;
+            --opt-d-soft: #ccfbf1;
+
+            --opt-bg: #ffffff;
+            --opt-border: #cbd5e1;
+            --opt-lip: #94a3b8;
+            --opt-hover-bg: #f8fafc;
+
+            /* Sombras y radios */
+            --shadow-card: 0 24px 50px -16px rgba(15, 23, 42, 0.36), 0 8px 20px -10px rgba(15, 23, 42, 0.22);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 15px;
+
+            /* Tipografía amigable y redondeada nativa del sistema */
+            --font-display: ui-rounded, "Trebuchet MS", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --font-body: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* Adaptación automática al modo oscuro del sistema */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-top: #0f172a;
+                --bg-mid: #1e1b4b;
+                --bg-bottom: #312e81;
+                --bg-pattern: rgba(148, 163, 184, 0.08);
+
+                --card-bg: #1e293b;
+                --card-soft: #0f172a;
+                --card-border: rgba(148, 163, 184, 0.25);
+                --text-main: #f8fafc;
+                --text-muted: #cbd5e1;
+                --text-subtle: #94a3b8;
+                --hud-bg: rgba(15, 23, 42, 0.72);
+                --hud-border: rgba(129, 140, 248, 0.3);
+
+                --emerald-soft: rgba(16, 185, 129, 0.16);
+                --emerald-border: rgba(52, 211, 153, 0.45);
+                --emerald-text: #a7f3d0;
+
+                --coral-soft: rgba(244, 63, 94, 0.16);
+                --coral-border: rgba(251, 113, 133, 0.45);
+                --coral-text: #fecdd3;
+
+                --opt-a-soft: rgba(14, 165, 233, 0.2);
+                --opt-b-soft: rgba(139, 92, 246, 0.22);
+                --opt-c-soft: rgba(245, 158, 11, 0.2);
+                --opt-d-soft: rgba(20, 184, 166, 0.2);
+
+                --opt-bg: #0f172a;
+                --opt-border: #334155;
+                --opt-lip: #020617;
+                --opt-hover-bg: #172554;
+            }
+        }
+
+        /* =========================================================
+           2. RESETEO, FONDO ANIMADO Y CONTENEDOR PRINCIPAL
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background: linear-gradient(145deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0.9rem 1.75rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Decoración de fondo con círculos luminosos y destellos CSS */
+        .bg-deco {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-blob {
+            position: absolute;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+        }
+
+        .bg-blob-1 {
+            width: 340px;
+            height: 340px;
+            top: -100px;
+            left: -80px;
+        }
+
+        .bg-blob-2 {
+            width: 420px;
+            height: 420px;
+            bottom: -140px;
+            right: -110px;
+        }
+
+        .bg-grid-dots {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(var(--bg-pattern) 2px, transparent 2px);
+            background-size: 28px 28px;
+        }
+
+        /* Lienzo de confeti a pantalla completa */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Contenedor fluido del juego */
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 780px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* Barra utilitaria superior discreta (título mini + sonido) */
+        .top-utility {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0 0.2rem;
+        }
+
+        .mini-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ffffff;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.95rem;
+            letter-spacing: -0.01em;
+            text-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+        }
+
+        .mini-brand svg {
+            width: 22px;
+            height: 22px;
+            color: #fde047;
+        }
+
+        .utility-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            background: rgba(15, 23, 42, 0.28);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.14s ease, background-color 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .icon-btn:hover {
+            background: rgba(15, 23, 42, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .icon-btn:active {
+            transform: translateY(1px);
+        }
+
+        .icon-btn:focus-visible {
+            outline: 3px solid #fde047;
+            outline-offset: 2px;
+        }
+
+        .icon-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* =========================================================
+           3. GESTIÓN DE PANTALLAS (INICIO / JUEGO / RESULTADOS)
+           ========================================================= */
+        .screen {
+            display: none;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .screen.is-active {
+            display: flex;
+            animation: screenPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes screenPop {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.975);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Tarjeta base compartida */
+        .panel-card {
+            background: var(--card-bg);
+            border: 2px solid var(--card-border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .rainbow-strip {
+            height: 9px;
+            width: 100%;
+            background: linear-gradient(90deg, #facc15 0%, #fb7185 33%, #818cf8 66%, #2dd4bf 100%);
+        }
+
+        /* =========================================================
+           4. PANTALLA DE INICIO
+           ========================================================= */
+        .start-body {
+            padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.5rem);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .hero-emblem {
+            width: 96px;
+            height: 96px;
+            border-radius: 28px;
+            background: linear-gradient(145deg, #fde047 0%, #f59e0b 100%);
+            box-shadow: 0 8px 0 #b45309, 0 18px 34px -8px rgba(245, 158, 11, 0.5);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            animation: floatSlow 3.2s ease-in-out infinite;
+        }
+
+        .hero-emblem svg {
+            width: 54px;
+            height: 54px;
+            color: #451a03;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-7px) rotate(2deg); }
+        }
+
+        .level-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.95rem;
+            border-radius: 999px;
+            background: #eef2ff;
+            color: #4338ca;
+            border: 1.5px solid #c7d2fe;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .level-pill {
+                background: rgba(99, 102, 241, 0.2);
+                color: #c7d2fe;
+                border-color: rgba(129, 140, 248, 0.4);
+            }
+        }
+
+        .start-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.1rem, 6vw, 3.25rem);
+            font-weight: 900;
+            line-height: 1.06;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .start-title {
+                background: linear-gradient(135deg, #fde047 0%, #38bdf8 55%, #c084fc 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+        }
+
+        .start-desc {
+            max-width: 500px;
+            font-size: clamp(0.98rem, 2.5vw, 1.12rem);
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* Chips de categorías que aparecen en el reto */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.6rem;
+            width: 100%;
+            max-width: 520px;
+            margin-top: 0.25rem;
+        }
+
+        @media (min-width: 540px) {
+            .topics-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .topic-chip {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            padding: 0.7rem 0.5rem;
+            border-radius: 16px;
+            background: var(--card-soft);
+            border: 1.5px solid rgba(148, 163, 184, 0.26);
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .topic-emoji {
+            font-size: 1.45rem;
+            line-height: 1;
+        }
+
+        .highscore-badge {
+            display: none;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            background: var(--gold-1);
+            color: var(--gold-ink);
+            font-size: 0.84rem;
+            font-weight: 800;
+            box-shadow: 0 3px 0 #d97706;
+        }
+
+        .highscore-badge.is-visible {
+            display: inline-flex;
+        }
+
+        /* =========================================================
+           5. BOTONES 3D LLAMATIVOS
+           ========================================================= */
+        .cta-btn {
+            appearance: none;
+            border: none;
+            border-radius: 20px;
+            min-height: 62px;
+            padding: 0.95rem 2.4rem;
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            font-weight: 900;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.18s ease;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .cta-btn svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .cta-btn:hover {
+            filter: brightness(1.05);
+            transform: translateY(-2px);
+        }
+
+        .cta-btn:active {
+            transform: translateY(4px);
+        }
+
+        .cta-btn:focus-visible {
+            outline: 4px solid #38bdf8;
+            outline-offset: 4px;
+        }
+
+        .cta-play {
+            background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 100%);
+            color: var(--gold-ink);
+            box-shadow: 0 7px 0 var(--gold-lip), 0 14px 26px -8px rgba(245, 158, 11, 0.55);
+            width: 100%;
+            max-width: 290px;
+        }
+
+        .cta-play:active {
+            box-shadow: 0 3px 0 var(--gold-lip);
+        }
+
+        .cta-next {
+            background: linear-gradient(180deg, var(--indigo-1) 0%, var(--indigo-2) 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 0 var(--indigo-lip), 0 10px 20px -6px rgba(79, 70, 229, 0.5);
+            min-height: 54px;
+            font-size: 1.05rem;
+            padding: 0.8rem 1.75rem;
+            width: 100%;
+        }
+
+        @media (min-width: 520px) {
+            .cta-next {
+                width: auto;
+            }
+        }
+
+        .cta-next:active {
+            box-shadow: 0 2px 0 var(--indigo-lip);
+        }
+
+        .cta-replay {
+            background: linear-gradient(180deg, var(--emerald-1) 0%, var(--emerald-2) 100%);
+            color: #022c22;
+            box-shadow: 0 7px 0 var(--emerald-lip), 0 14px 24px -8px rgba(16, 185, 129, 0.5);
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .cta-replay:active {
+            box-shadow: 0 3px 0 var(--emerald-lip);
+        }
+
+        .start-tip {
+            font-size: 0.82rem;
+            color: var(--text-subtle);
+            font-weight: 600;
+        }
+
+        /* =========================================================
+           6. HUD DEL JUEGO (PUNTOS, RACHA Y PROGRESO)
+           ========================================================= */
+        .hud-bar {
+            background: var(--hud-bg);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid var(--hud-border);
+            border-radius: 22px;
+            padding: 0.85rem 1rem;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            box-shadow: 0 12px 28px -12px rgba(15, 23, 42, 0.35);
+        }
+
+        .hud-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .hud-badges {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .hud-pill {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.45rem 0.85rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .hud-pill svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .hud-pill-score svg {
+            color: #fde047;
+        }
+
+        .hud-pill-streak svg {
+            color: #fdba74;
+        }
+
+        .hud-pill-streak.is-hot {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.85), rgba(234, 88, 12, 0.92));
+            border-color: #fde047;
+            box-shadow: 0 0 16px rgba(249, 115, 22, 0.55);
+        }
+
+        .hud-pill-streak.is-hot svg {
+            color: #fef08a;
+        }
+
+        .hud-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.86;
+        }
+
+        .hud-value {
+            font-size: 1.08rem;
+            line-height: 1;
+        }
+
+        @keyframes hudBump {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.24); }
+            100% { transform: scale(1); }
+        }
+
+        .bump {
+            animation: hudBump 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Puntuación flotante "+10" */
+        .score-float {
+            position: absolute;
+            top: -12px;
+            right: -6px;
+            padding: 0.16rem 0.5rem;
+            border-radius: 999px;
+            background: #fde047;
+            color: #451a03;
+            font-size: 0.78rem;
+            font-weight: 900;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+            pointer-events: none;
+            animation: floatBadge 1s ease-out forwards;
+        }
+
+        @keyframes floatBadge {
+            0% { opacity: 0; transform: translateY(8px) scale(0.8); }
+            25% { opacity: 1; transform: translateY(-4px) scale(1.1); }
+            100% { opacity: 0; transform: translateY(-28px) scale(0.92); }
+        }
+
+        .progress-counter {
+            font-size: 0.92rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #2dd4bf 0%, #fde047 60%, #fb7185 100%);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* =========================================================
+           7. TARJETA DE PREGUNTA Y 4 BOTONES GRANDES
+           ========================================================= */
+        .game-body {
+            padding: clamp(1.2rem, 3.6vw, 2rem);
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .question-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .cat-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.36rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            background: var(--opt-b-soft);
+            color: var(--opt-b);
+            border: 1.5px solid rgba(124, 58, 237, 0.25);
+        }
+
+        .cat-badge[data-cat="vocab"] {
+            background: var(--opt-a-soft);
+            color: var(--opt-a);
+            border-color: rgba(2, 132, 199, 0.25);
+        }
+
+        .cat-badge[data-cat="prepositions"] {
+            background: var(--opt-d-soft);
+            color: var(--opt-d);
+            border-color: rgba(13, 148, 136, 0.25);
+        }
+
+        .cat-badge[data-cat="past"] {
+            background: var(--opt-c-soft);
+            color: var(--opt-c);
+            border-color: rgba(217, 119, 6, 0.25);
+        }
+
+        .cat-badge[data-cat="emojis"] {
+            background: var(--opt-b-soft);
+            color: var(--opt-b);
+            border-color: rgba(124, 58, 237, 0.25);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .cat-badge[data-cat="vocab"] { color: #7dd3fc; border-color: rgba(125, 211, 252, 0.35); }
+            .cat-badge[data-cat="prepositions"] { color: #5eead4; border-color: rgba(94, 234, 212, 0.35); }
+            .cat-badge[data-cat="past"] { color: #fcd34d; border-color: rgba(252, 211, 77, 0.35); }
+            .cat-badge[data-cat="emojis"] { color: #d8b4fe; border-color: rgba(216, 180, 254, 0.35); }
+        }
+
+        .points-tag {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-subtle);
+            background: var(--card-soft);
+            padding: 0.28rem 0.7rem;
+            border-radius: 999px;
+        }
+
+        /* Escaparate visual (emojis o diagrama SVG de preposiciones) */
+        .visual-stage {
+            background: var(--card-soft);
+            border: 2px dashed rgba(148, 163, 184, 0.35);
+            border-radius: 20px;
+            padding: 0.9rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 92px;
+            text-align: center;
+        }
+
+        .emoji-spotlight {
+            font-size: clamp(2.25rem, 6.5vw, 3.2rem);
+            line-height: 1.2;
+            letter-spacing: 0.14em;
+            user-select: none;
+        }
+
+        .prep-svg {
+            width: 158px;
+            height: 94px;
+            display: block;
+        }
+
+        /* Enunciado de la pregunta */
+        .question-text {
+            font-family: var(--font-display);
+            font-size: clamp(1.22rem, 3.3vw, 1.62rem);
+            font-weight: 800;
+            line-height: 1.38;
+            color: var(--text-main);
+            text-align: center;
+            padding: 0.15rem 0.25rem;
+        }
+
+        /* Hueco visual _____ que se rellena al responder */
+        .blank-slot {
+            display: inline-block;
+            min-width: 96px;
+            padding: 0.05rem 0.55rem;
+            margin: 0 0.12rem;
+            border-radius: 10px;
+            border-bottom: 3.5px dashed var(--indigo-2);
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--indigo-2);
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .blank-slot {
+                border-bottom-color: #818cf8;
+                color: #a5b4fc;
+                background: rgba(129, 140, 248, 0.15);
+            }
+        }
+
+        .blank-slot.is-filled-correct {
+            border-bottom-style: solid;
+            border-bottom-color: var(--emerald-2);
+            background: var(--emerald-soft);
+            color: var(--emerald-text);
+        }
+
+        .blank-slot.is-filled-reveal {
+            border-bottom-style: solid;
+            border-bottom-color: var(--gold-2);
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Animación de entrada de cada pregunta */
+        @keyframes questionSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-question {
+            animation: questionSlide 0.32s ease-out forwards;
+        }
+
+        /* Rejilla adaptable de 4 botones grandes */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+            margin-top: 0.2rem;
+        }
+
+        @media (min-width: 560px) {
+            .options-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.9rem;
+            }
+        }
+
+        .option-btn {
+            appearance: none;
+            width: 100%;
+            min-height: 66px;
+            padding: 0.85rem 1rem;
+            border-radius: 18px;
+            border: 2px solid var(--opt-border);
+            background: var(--opt-bg);
+            color: var(--text-main);
+            box-shadow: 0 5px 0 var(--opt-lip);
+            font-family: inherit;
+            font-size: clamp(1rem, 2.6vw, 1.14rem);
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-align: left;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.2s ease, background-color 0.2s ease, opacity 0.25s ease;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: var(--opt-hover-bg);
+            border-color: var(--indigo-1);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 var(--opt-lip);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 var(--opt-lip);
+        }
+
+        .option-btn:focus-visible {
+            outline: 3.5px solid #38bdf8;
+            outline-offset: 3px;
+        }
+
+        .option-key {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.92rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            color: #ffffff;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .option-btn[data-index="0"] .option-key { background: var(--opt-a); }
+        .option-btn[data-index="1"] .option-key { background: var(--opt-b); }
+        .option-btn[data-index="2"] .option-key { background: var(--opt-c); }
+        .option-btn[data-index="3"] .option-key { background: var(--opt-d); }
+
+        .option-label {
+            flex: 1;
+            line-height: 1.25;
+        }
+
+        .option-status {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-status svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        /* Estados de retroalimentación visual inmediata */
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-btn.is-correct {
+            border-color: var(--emerald-2);
+            background: var(--emerald-soft);
+            color: var(--emerald-text);
+            box-shadow: 0 5px 0 var(--emerald-lip);
+            animation: popCorrect 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .option-btn.is-correct .option-key {
+            background: var(--emerald-2);
+        }
+
+        .option-btn.is-correct .option-status {
+            display: inline-flex;
+            background: var(--emerald-2);
+            color: #ffffff;
+        }
+
+        .option-btn.is-wrong {
+            border-color: var(--coral-2);
+            background: var(--coral-soft);
+            color: var(--coral-text);
+            box-shadow: 0 5px 0 var(--coral-lip);
+            animation: shakeWrong 0.42s ease-in-out;
+        }
+
+        .option-btn.is-wrong .option-key {
+            background: var(--coral-2);
+        }
+
+        .option-btn.is-wrong .option-status {
+            display: inline-flex;
+            background: var(--coral-2);
+            color: #ffffff;
+        }
+
+        .option-btn.is-dimmed {
+            opacity: 0.48;
+            transform: none;
+        }
+
+        @keyframes popCorrect {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shakeWrong {
+            0%, 100% { transform: translateX(0); }
+            18% { transform: translateX(-7px); }
+            36% { transform: translateX(7px); }
+            54% { transform: translateX(-5px); }
+            72% { transform: translateX(5px); }
+        }
+
+        /* =========================================================
+           8. PANEL DE FEEDBACK INMEDIATO + MINI-PISTA
+           ========================================================= */
+        .feedback-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.32s ease, opacity 0.28s ease;
+        }
+
+        .feedback-wrapper.is-open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+
+        .feedback-inner {
+            overflow: hidden;
+        }
+
+        .feedback-box {
+            border-radius: 18px;
+            padding: 1rem 1.15rem;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        @media (min-width: 560px) {
+            .feedback-box {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+            }
+        }
+
+        .feedback-box.is-correct {
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+            color: var(--emerald-text);
+        }
+
+        .feedback-box.is-wrong {
+            background: var(--coral-soft);
+            border-color: var(--coral-border);
+            color: var(--coral-text);
+        }
+
+        .feedback-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            flex: 1;
+        }
+
+        .feedback-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #ffffff;
+        }
+
+        .feedback-box.is-correct .feedback-icon {
+            background: var(--emerald-2);
+        }
+
+        .feedback-box.is-wrong .feedback-icon {
+            background: var(--coral-2);
+        }
+
+        .feedback-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .feedback-title {
+            font-size: 1.02rem;
+            font-weight: 900;
+            line-height: 1.25;
+        }
+
+        .feedback-detail {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 0.2rem;
+            line-height: 1.45;
+            opacity: 0.95;
+        }
+
+        /* =========================================================
+           9. PANTALLA FINAL DE RESULTADOS
+           ========================================================= */
+        .results-body {
+            padding: clamp(1.75rem, 4.5vw, 2.75rem) clamp(1.2rem, 3.8vw, 2.3rem);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.15rem;
+        }
+
+        .stars-row {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 0.55rem;
+        }
+
+        .star-slot {
+            width: 50px;
+            height: 50px;
+            color: #cbd5e1;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+        }
+
+        .star-slot.center {
+            width: 66px;
+            height: 66px;
+            margin-bottom: 6px;
+        }
+
+        .star-slot.is-earned {
+            color: #f59e0b;
+            filter: drop-shadow(0 6px 12px rgba(245, 158, 11, 0.45));
+            animation: starPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes starPop {
+            0% { transform: scale(0.3) rotate(-25deg); opacity: 0; }
+            70% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .results-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            font-weight: 900;
+            line-height: 1.12;
+            color: var(--text-main);
+        }
+
+        .results-subtitle {
+            max-width: 500px;
+            font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .score-showcase {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.35rem;
+            padding: 0.85rem 1.8rem;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+            border: 2.5px solid #f59e0b;
+            color: #451a03;
+            box-shadow: 0 6px 0 #d97706;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .score-big {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 7vw, 3.3rem);
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .score-max {
+            font-size: 1.15rem;
+            font-weight: 800;
+            opacity: 0.78;
+        }
+
+        .stats-summary {
+            width: 100%;
+            max-width: 480px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.65rem;
+        }
+
+        .summary-tile {
+            background: var(--card-soft);
+            border: 1.5px solid rgba(148, 163, 184, 0.25);
+            border-radius: 16px;
+            padding: 0.75rem 0.5rem;
+        }
+
+        .summary-num {
+            display: block;
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 3.4vw, 1.55rem);
+            font-weight: 900;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .summary-label {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--text-subtle);
+            margin-top: 0.1rem;
+        }
+
+        .new-record-banner {
+            display: none;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1.5px solid #f59e0b;
+            font-size: 0.82rem;
+            font-weight: 900;
+        }
+
+        .new-record-banner.is-visible {
+            display: inline-block;
+        }
+
+        /* Acordeón de repaso de respuestas */
+        .review-toggle-btn {
+            appearance: none;
+            background: transparent;
+            border: 1.5px solid var(--opt-border);
+            color: var(--text-main);
+            border-radius: 12px;
+            padding: 0.55rem 1.05rem;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .review-toggle-btn:hover {
+            background: var(--card-soft);
+        }
+
+        .review-list {
+            display: none;
+            width: 100%;
+            text-align: left;
+            flex-direction: column;
+            gap: 0.55rem;
+            max-height: 280px;
+            overflow-y: auto;
+            padding: 0.25rem;
+        }
+
+        .review-list.is-open {
+            display: flex;
+        }
+
+        .review-item {
+            border-radius: 13px;
+            padding: 0.7rem 0.9rem;
+            border: 1.5px solid transparent;
+            font-size: 0.86rem;
+            line-height: 1.4;
+        }
+
+        .review-item.ok {
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+            color: var(--emerald-text);
+        }
+
+        .review-item.ko {
+            background: var(--coral-soft);
+            border-color: var(--coral-border);
+            color: var(--coral-text);
+        }
+
+        .review-q {
+            font-weight: 800;
+        }
+
+        .review-a {
+            margin-top: 0.15rem;
+            font-weight: 600;
+        }
+
+        /* Pie con atajos de teclado */
+        .keyboard-hint {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
+        }
+
+        .kbd {
+            display: inline-block;
+            padding: 0.08rem 0.4rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.74rem;
+            font-weight: 800;
+        }
+
+        /* Respetar preferencia de movimiento reducido */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decoración geométrica de fondo -->
+    <div class="bg-deco" aria-hidden="true">
+        <div class="bg-grid-dots"></div>
+        <div class="bg-blob bg-blob-1"></div>
+        <div class="bg-blob bg-blob-2"></div>
+    </div>
+
+    <!-- Lienzo para celebración de confeti -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Contenedor principal de la aplicación -->
+    <main class="app-shell">
+        <!-- Barra superior: marca compacta + botón inicio + botón sonido -->
+        <div class="top-utility">
+            <div class="mini-brand">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>English Challenge Quest</span>
+            </div>
+
+            <div class="utility-actions">
+                <button id="btn-home" type="button" class="icon-btn" title="Volver al inicio" aria-label="Volver al inicio" style="display: none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+                    </svg>
+                </button>
+                <button id="btn-sound" type="button" class="icon-btn" title="Activar o desactivar sonido" aria-label="Activar o desactivar sonido">
+                    <svg id="sound-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="sound-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             PANTALLA 1: INICIO
+             ===================================================== -->
+        <section id="screen-start" class="screen is-active" aria-label="Pantalla de inicio">
+            <div class="panel-card">
+                <div class="rainbow-strip"></div>
+                <div class="start-body">
+                    <!-- Emblema trofeo aventura -->
+                    <div class="hero-emblem" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" fill="currentColor" fill-opacity="0.22"></path>
+                        </svg>
+                    </div>
+
+                    <span class="level-pill">6.º de Primaria · Nivel A1–A2</span>
+
+                    <h1 class="start-title">English Challenge Quest</h1>
+
+                    <p class="start-desc">
+                        ¡Supera <strong>12 preguntas</strong> de vocabulario, preposiciones, verbos en pasado y retos con emojis! Gana <strong>+10 puntos</strong> por cada acierto y mantén tu racha.
+                    </p>
+
+                    <!-- Resumen visual de las 4 categorías -->
+                    <div class="topics-grid" aria-label="Categorías del juego">
+                        <div class="topic-chip">
+                            <span class="topic-emoji" aria-hidden="true">🎒</span>
+                            <span>Vocabulary</span>
+                        </div>
+                        <div class="topic-chip">
+                            <span class="topic-emoji" aria-hidden="true">📍</span>
+                            <span>Prepositions</span>
+                        </div>
+                        <div class="topic-chip">
+                            <span class="topic-emoji" aria-hidden="true">⏪</span>
+                            <span>Past Simple</span>
+                        </div>
+                        <div class="topic-chip">
+                            <span class="topic-emoji" aria-hidden="true">🕵️</span>
+                            <span>Emoji Clues</span>
+                        </div>
+                    </div>
+
+                    <!-- Mejor puntuación guardada (si existe) -->
+                    <div id="start-highscore" class="highscore-badge">
+                        <span aria-hidden="true">🏆</span>
+                        <span id="start-highscore-text">Récord: 0 pts</span>
+                    </div>
+
+                    <button id="btn-play" type="button" class="cta-btn cta-play">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                        </svg>
+                        <span>Play</span>
+                    </button>
+
+                    <p class="start-tip">12 retos aleatorios por partida · Feedback inmediato y mini-pistas</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PANTALLA 2: JUEGO (PREGUNTA + 4 OPCIONES + HUD)
+             ===================================================== -->
+        <section id="screen-game" class="screen" aria-label="Juego de preguntas">
+            <!-- Marcador superior: puntuación, racha y barra de progreso -->
+            <header class="hud-bar">
+                <div class="hud-top-row">
+                    <div class="hud-badges">
+                        <div id="score-pill" class="hud-pill hud-pill-score" aria-live="polite">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                            <div>
+                                <div class="hud-label">Score</div>
+                                <div id="hud-score" class="hud-value">0</div>
+                            </div>
+                        </div>
+
+                        <div id="streak-pill" class="hud-pill hud-pill-streak" aria-live="polite">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12 2c.5 3.5-1.5 5.2-1.5 8a3 3 0 0 0 6 0c0-1.2-.3-2.1-.8-3C18.6 9.1 20 12 20 14.6a8 8 0 1 1-16 0C4 9.5 8.5 5.5 12 2z"></path>
+                            </svg>
+                            <div>
+                                <div class="hud-label">Streak</div>
+                                <div id="hud-streak" class="hud-value">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="hud-progress-text" class="progress-counter" aria-label="Progreso">1/12</div>
+                </div>
+
+                <div
+                    class="progress-track"
+                    role="progressbar"
+                    aria-valuemin="0"
+                    aria-valuemax="12"
+                    aria-valuenow="1"
+                    id="progress-bar-role"
+                >
+                    <div id="hud-progress-fill" class="progress-fill"></div>
+                </div>
+            </header>
+
+            <!-- Tarjeta del reto actual -->
+            <article class="panel-card">
+                <div class="rainbow-strip"></div>
+                <div class="game-body">
+                    <div class="question-meta">
+                        <span id="q-category" class="cat-badge" data-cat="vocab">Everyday Vocabulary</span>
+                        <span class="points-tag">+10 pts</span>
+                    </div>
+
+                    <!-- Zona visual: emojis grandes o diagrama SVG de preposición -->
+                    <div id="q-visual" class="visual-stage" aria-hidden="true"></div>
+
+                    <!-- Texto del reto -->
+                    <h2 id="q-text" class="question-text" lang="en" aria-live="polite"></h2>
+
+                    <!-- 4 Botones grandes de respuesta -->
+                    <div id="options-grid" class="options-grid" role="group" aria-label="Opciones de respuesta">
+                        <!-- Se rellenan dinámicamente desde JavaScript -->
+                    </div>
+
+                    <!-- Feedback visual inmediato con mensaje de ánimo o mini-pista -->
+                    <div id="feedback-wrapper" class="feedback-wrapper" aria-hidden="true">
+                        <div class="feedback-inner">
+                            <div id="feedback-box" class="feedback-box is-correct" role="status" aria-live="polite">
+                                <div class="feedback-content">
+                                    <div id="feedback-icon" class="feedback-icon" aria-hidden="true"></div>
+                                    <div>
+                                        <p id="feedback-title" class="feedback-title"></p>
+                                        <p id="feedback-detail" class="feedback-detail"></p>
+                                    </div>
+                                </div>
+                                <button id="btn-next" type="button" class="cta-btn cta-next">
+                                    <span id="btn-next-label">Next</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M5 12h14"></path>
+                                        <path d="m12 5 7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <p class="keyboard-hint">
+                En ordenador: pulsa <span class="kbd">1</span>–<span class="kbd">4</span> para responder y <span class="kbd">Enter</span> para continuar.
+            </p>
+        </section>
+
+        <!-- =====================================================
+             PANTALLA 3: RESULTADOS FINALES
+             ===================================================== -->
+        <section id="screen-results" class="screen" aria-label="Resultados finales">
+            <div class="panel-card">
+                <div class="rainbow-strip"></div>
+                <div class="results-body">
+                    <!-- 3 Estrellas de valoración -->
+                    <div class="stars-row" aria-hidden="true">
+                        <svg id="star-1" class="star-slot" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        <svg id="star-2" class="star-slot center" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                        <svg id="star-3" class="star-slot" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+
+                    <span id="new-record-banner" class="new-record-banner">🏆 ¡Nuevo récord personal!</span>
+
+                    <h2 id="results-title" class="results-title">Quest Complete!</h2>
+                    <p id="results-subtitle" class="results-subtitle"></p>
+
+                    <!-- Puntuación total destacada -->
+                    <div class="score-showcase">
+                        <span id="results-score" class="score-big">0</span>
+                        <span class="score-max">/ 120 pts</span>
+                    </div>
+
+                    <!-- Resumen rápido -->
+                    <div class="stats-summary">
+                        <div class="summary-tile">
+                            <span id="summary-correct" class="summary-num">0/12</span>
+                            <span class="summary-label">Aciertos</span>
+                        </div>
+                        <div class="summary-tile">
+                            <span id="summary-streak" class="summary-num">0</span>
+                            <span class="summary-label">Mejor racha</span>
+                        </div>
+                        <div class="summary-tile">
+                            <span id="summary-accuracy" class="summary-num">0%</span>
+                            <span class="summary-label">Precisión</span>
+                        </div>
+                    </div>
+
+                    <!-- Botón para volver a jugar -->
+                    <button id="btn-play-again" type="button" class="cta-btn cta-replay">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                            <path d="M3 3v5h5"></path>
+                        </svg>
+                        <span>Play again</span>
+                    </button>
+
+                    <!-- Botón desplegable para repasar los fallos y aciertos -->
+                    <button id="btn-review-toggle" type="button" class="review-toggle-btn" aria-expanded="false" aria-controls="review-list">
+                        <span>Ver repaso de respuestas</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div id="review-list" class="review-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lógica JavaScript 100% integrada (sin dependencias externas) -->
+    <script>
+        /* =========================================================
+           1. CONFIGURACIÓN Y BANCO DE 16 PREGUNTAS (4 POR CATEGORÍA)
+           Cada partida selecciona 12 preguntas equilibradas (3 de cada
+           categoría) y baraja tanto las preguntas como las 4 opciones.
+           ========================================================= */
+        const QUESTIONS_PER_GAME = 12;
+        const POINTS_PER_CORRECT = 10;
+        const STORAGE_KEY = 'english_challenge_quest_v1';
+
+        const CATEGORY_LABELS = {
+            vocab: '🎒 Everyday Vocabulary',
+            prepositions: '📍 Prepositions',
+            past: '⏪ Past Simple',
+            emojis: '🕵️ Emoji Clue'
+        };
+
+        const PRAISE_MESSAGES = [
+            'Awesome job! +10 points!',
+            'Brilliant! You nailed it!',
+            'Super explorer! +10 points!',
+            'Fantastic answer!',
+            'Great work! Keep going!'
+        ];
+
+        const QUESTION_BANK = [
+            // --- VOCABULARIO COTIDIANO (4) ---
+            {
+                id: 'v1',
+                category: 'vocab',
+                emojis: '📚 ✏️ 🎒',
+                prompt: 'I keep my notebooks, ruler and pencil case inside my ___.',
+                options: ['backpack', 'fridge', 'pillow', 'shower'],
+                answer: 'backpack',
+                hint: 'Es la mochila donde llevas los libros al colegio (back = espalda, pack = bolsa).'
+            },
+            {
+                id: 'v2',
+                category: 'vocab',
+                emojis: '🌧️ ☂️ 💧',
+                prompt: "It is raining outside! Don't forget to take your ___.",
+                options: ['umbrella', 'sunglasses', 'towel', 'toaster'],
+                answer: 'umbrella',
+                hint: '"Umbrella" es el paraguas que abres cuando llueve para no mojarte.'
+            },
+            {
+                id: 'v3',
+                category: 'vocab',
+                emojis: '🦷 🪥 ✨',
+                prompt: 'Every morning after breakfast, I clean my teeth with a ___.',
+                options: ['toothbrush', 'hairbrush', 'spoon', 'notebook'],
+                answer: 'toothbrush',
+                hint: 'Se forma juntando "tooth" (diente) + "brush" (cepillo).'
+            },
+            {
+                id: 'v4',
+                category: 'vocab',
+                emojis: '🛒 🍎 🥛',
+                prompt: 'We need milk and apples, so my dad is going to the ___.',
+                options: ['supermarket', 'library', 'playground', 'cinema'],
+                answer: 'supermarket',
+                hint: 'El "supermarket" es el lugar donde compramos comida y bebida.'
+            },
+
+            // --- PREPOSICIONES BÁSICAS (4 CON DIAGRAMAS SVG) ---
+            {
+                id: 'p1',
+                category: 'prepositions',
+                prepDiagram: 'on',
+                prompt: 'Look at the picture! The red ball is ___ the box.',
+                options: ['on', 'under', 'behind', 'between'],
+                answer: 'on',
+                hint: '"On" significa "encima de", apoyado sobre la superficie.'
+            },
+            {
+                id: 'p2',
+                category: 'prepositions',
+                prepDiagram: 'under',
+                prompt: 'Where is the red ball? It is ___ the table.',
+                options: ['under', 'on', 'between', 'behind'],
+                answer: 'under',
+                hint: '"Under" significa "debajo de".'
+            },
+            {
+                id: 'p3',
+                category: 'prepositions',
+                prepDiagram: 'between',
+                prompt: 'Look! The red ball is ___ the two boxes.',
+                options: ['between', 'on', 'under', 'in front of'],
+                answer: 'between',
+                hint: '"Between" se usa cuando algo está justo en medio de dos objetos.'
+            },
+            {
+                id: 'p4',
+                category: 'prepositions',
+                prepDiagram: 'behind',
+                prompt: 'Look carefully! The red ball is ___ the box.',
+                options: ['behind', 'on', 'between', 'under'],
+                answer: 'behind',
+                hint: '"Behind" significa "detrás de" (la caja tapa parte de la pelota).'
+            },
+
+            // --- PASADO SENCILLO / PAST SIMPLE (4) ---
+            {
+                id: 'ps1',
+                category: 'past',
+                emojis: '⚽ 🌳 🗓️',
+                prompt: 'Yesterday, I ___ football with my friends in the park.',
+                options: ['played', 'play', 'playing', 'plays'],
+                answer: 'played',
+                hint: '"Yesterday" (ayer) habla del pasado. "Play" es regular, así que añadimos -ed.'
+            },
+            {
+                id: 'ps2',
+                category: 'past',
+                emojis: '🚌 🦕 🏛️',
+                prompt: 'Last Monday, we ___ to the science museum by bus.',
+                options: ['went', 'goed', 'go', 'going'],
+                answer: 'went',
+                hint: '"Go" (ir) es irregular: su pasado es "went", nunca "goed".'
+            },
+            {
+                id: 'ps3',
+                category: 'past',
+                emojis: '🍕 😋 🌙',
+                prompt: 'For dinner last night, Mia ___ a delicious slice of pizza.',
+                options: ['ate', 'eated', 'eat', 'eats'],
+                answer: 'ate',
+                hint: '"Eat" (comer) es un verbo irregular: en pasado sencillo cambia a "ate".'
+            },
+            {
+                id: 'ps4',
+                category: 'past',
+                emojis: '🎬 🍿 🛋️',
+                prompt: 'On Saturday evening, my family ___ a funny movie at home.',
+                options: ['watched', 'watch', 'watches', 'watching'],
+                answer: 'watched',
+                hint: '"Watch" (ver una peli/tele) es regular: en pasado termina en -ed ("watched").'
+            },
+
+            // --- DESCRIPCIONES CORTAS CON EMOJIS (4) ---
+            {
+                id: 'e1',
+                category: 'emojis',
+                emojis: '☀️ 🏖️ 🍦 🌊',
+                prompt: 'Which season do these emojis describe?',
+                options: ['Summer', 'Winter', 'Autumn', 'Spring'],
+                answer: 'Summer',
+                hint: 'Sol, playa, helado y olas del mar describen "summer" (verano).'
+            },
+            {
+                id: 'e2',
+                category: 'emojis',
+                emojis: '🦴 🐾 🎾',
+                prompt: 'I bark, wag my tail and love chasing balls. Who am I?',
+                options: ['A dog', 'A fish', 'A rabbit', 'A turtle'],
+                answer: 'A dog',
+                hint: 'Hueso, huellas y pelota son las pistas de "a dog" (un perro).'
+            },
+            {
+                id: 'e3',
+                category: 'emojis',
+                emojis: '🚒 🔥 💦 🪖',
+                prompt: 'Which job matches these emojis?',
+                options: ['Firefighter', 'Pilot', 'Chef', 'Dentist'],
+                answer: 'Firefighter',
+                hint: '"Fire" (fuego) + "fighter" (que lucha): es un bombero o bombera.'
+            },
+            {
+                id: 'e4',
+                category: 'emojis',
+                emojis: '❄️ 🧣 ⛄ 🧤',
+                prompt: 'Look at the emojis! What is the weather like today?',
+                options: ['Cold and snowy', 'Hot and sunny', 'Warm and windy', 'Rainy and stormy'],
+                answer: 'Cold and snowy',
+                hint: 'Nieve, bufanda, muñeco y guantes significan "cold and snowy" (frío y nevado).'
+            }
+        ];
+
+        /* =========================================================
+           2. DIAGRAMAS SVG CLAROS PARA PREPOSICIONES
+           ========================================================= */
+        function getPrepositionSVG(type) {
+            const boxFront = '#3b82f6';
+            const boxTop = '#60a5fa';
+            const boxSide = '#1d4ed8';
+            const ball = '#ef4444';
+            const ballShine = '#fca5a5';
+
+            if (type === 'on') {
+                return `
+                    <svg class="prep-svg" viewBox="0 0 160 96" aria-hidden="true">
+                        <ellipse cx="80" cy="84" rx="46" ry="7" fill="rgba(15,23,42,0.14)"/>
+                        <!-- Caja -->
+                        <rect x="48" y="42" width="64" height="40" rx="6" fill="${boxFront}" stroke="${boxSide}" stroke-width="2.5"/>
+                        <rect x="52" y="46" width="56" height="8" rx="3" fill="${boxTop}"/>
+                        <!-- Pelota encima -->
+                        <circle cx="80" cy="25" r="16" fill="${ball}" stroke="#b91c1c" stroke-width="2.5"/>
+                        <circle cx="74" cy="19" r="4.5" fill="${ballShine}" opacity="0.8"/>
+                    </svg>`;
+            }
+            if (type === 'under') {
+                return `
+                    <svg class="prep-svg" viewBox="0 0 160 96" aria-hidden="true">
+                        <ellipse cx="80" cy="86" rx="54" ry="6" fill="rgba(15,23,42,0.14)"/>
+                        <!-- Mesa -->
+                        <rect x="24" y="20" width="112" height="14" rx="5" fill="#d97706" stroke="#92400e" stroke-width="2.5"/>
+                        <rect x="34" y="34" width="10" height="50" rx="3" fill="#b45309"/>
+                        <rect x="116" y="34" width="10" height="50" rx="3" fill="#b45309"/>
+                        <!-- Pelota debajo -->
+                        <circle cx="80" cy="68" r="15" fill="${ball}" stroke="#b91c1c" stroke-width="2.5"/>
+                        <circle cx="74" cy="62" r="4" fill="${ballShine}" opacity="0.8"/>
+                    </svg>`;
+            }
+            if (type === 'between') {
+                return `
+                    <svg class="prep-svg" viewBox="0 0 160 96" aria-hidden="true">
+                        <ellipse cx="80" cy="85" rx="66" ry="6" fill="rgba(15,23,42,0.14)"/>
+                        <!-- Caja izquierda -->
+                        <rect x="14" y="32" width="42" height="50" rx="6" fill="${boxFront}" stroke="${boxSide}" stroke-width="2.5"/>
+                        <rect x="18" y="36" width="34" height="8" rx="3" fill="${boxTop}"/>
+                        <!-- Caja derecha -->
+                        <rect x="104" y="32" width="42" height="50" rx="6" fill="${boxFront}" stroke="${boxSide}" stroke-width="2.5"/>
+                        <rect x="108" y="36" width="34" height="8" rx="3" fill="${boxTop}"/>
+                        <!-- Pelota en medio -->
+                        <circle cx="80" cy="67" r="15" fill="${ball}" stroke="#b91c1c" stroke-width="2.5"/>
+                        <circle cx="74" cy="61" r="4" fill="${ballShine}" opacity="0.8"/>
+                    </svg>`;
+            }
+            // behind: la pelota se dibuja detrás de la caja asomando parcialmente
+            return `
+                <svg class="prep-svg" viewBox="0 0 160 96" aria-hidden="true">
+                    <ellipse cx="80" cy="85" rx="52" ry="6" fill="rgba(15,23,42,0.14)"/>
+                    <!-- Pelota detrás (dibujada primero para quedar tapada por la caja) -->
+                    <circle cx="102" cy="48" r="19" fill="${ball}" stroke="#b91c1c" stroke-width="2.5"/>
+                    <circle cx="96" cy="40" r="5" fill="${ballShine}" opacity="0.85"/>
+                    <!-- Caja delante -->
+                    <rect x="44" y="34" width="58" height="48" rx="6" fill="${boxFront}" stroke="${boxSide}" stroke-width="2.5"/>
+                    <rect x="48" y="38" width="50" height="8" rx="3" fill="${boxTop}"/>
+                    <rect x="64" y="54" width="18" height="10" rx="3" fill="#93c5fd" opacity="0.55"/>
+                </svg>`;
+        }
+
+        /* =========================================================
+           3. REFERENCIAS AL DOM Y ESTADO DEL JUEGO
+           ========================================================= */
+        const el = {
+            canvas: document.getElementById('confetti-canvas'),
+            btnHome: document.getElementById('btn-home'),
+            btnSound: document.getElementById('btn-sound'),
+            soundIconOn: document.getElementById('sound-icon-on'),
+            soundIconOff: document.getElementById('sound-icon-off'),
+
+            screenStart: document.getElementById('screen-start'),
+            screenGame: document.getElementById('screen-game'),
+            screenResults: document.getElementById('screen-results'),
+
+            startHighscore: document.getElementById('start-highscore'),
+            startHighscoreText: document.getElementById('start-highscore-text'),
+            btnPlay: document.getElementById('btn-play'),
+
+            scorePill: document.getElementById('score-pill'),
+            streakPill: document.getElementById('streak-pill'),
+            hudScore: document.getElementById('hud-score'),
+            hudStreak: document.getElementById('hud-streak'),
+            hudProgressText: document.getElementById('hud-progress-text'),
+            hudProgressFill: document.getElementById('hud-progress-fill'),
+            progressBarRole: document.getElementById('progress-bar-role'),
+
+            qCategory: document.getElementById('q-category'),
+            qVisual: document.getElementById('q-visual'),
+            qText: document.getElementById('q-text'),
+            optionsGrid: document.getElementById('options-grid'),
+
+            feedbackWrapper: document.getElementById('feedback-wrapper'),
+            feedbackBox: document.getElementById('feedback-box'),
+            feedbackIcon: document.getElementById('feedback-icon'),
+            feedbackTitle: document.getElementById('feedback-title'),
+            feedbackDetail: document.getElementById('feedback-detail'),
+            btnNext: document.getElementById('btn-next'),
+            btnNextLabel: document.getElementById('btn-next-label'),
+
+            star1: document.getElementById('star-1'),
+            star2: document.getElementById('star-2'),
+            star3: document.getElementById('star-3'),
+            newRecordBanner: document.getElementById('new-record-banner'),
+            resultsTitle: document.getElementById('results-title'),
+            resultsSubtitle: document.getElementById('results-subtitle'),
+            resultsScore: document.getElementById('results-score'),
+            summaryCorrect: document.getElementById('summary-correct'),
+            summaryStreak: document.getElementById('summary-streak'),
+            summaryAccuracy: document.getElementById('summary-accuracy'),
+            btnPlayAgain: document.getElementById('btn-play-again'),
+            btnReviewToggle: document.getElementById('btn-review-toggle'),
+            reviewList: document.getElementById('review-list')
+        };
+
+        const state = {
+            deck: [],
+            index: 0,
+            score: 0,
+            streak: 0,
+            bestStreak: 0,
+            correctCount: 0,
+            answered: false,
+            history: [],
+            currentOptions: [],
+            highScore: 0,
+            soundEnabled: true,
+            audioCtx: null,
+            activeScreen: 'start'
+        };
+
+        const confetti = {
+            ctx: null,
+            particles: [],
+            rafId: null,
+            width: 0,
+            height: 0
+        };
+
+        /* =========================================================
+           4. ALMACENAMIENTO LOCAL SEGURO
+           ========================================================= */
+        function loadSavedData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                if (typeof data.highScore === 'number' && data.highScore >= 0) {
+                    state.highScore = data.highScore;
+                }
+                if (typeof data.soundEnabled === 'boolean') {
+                    state.soundEnabled = data.soundEnabled;
+                }
+            } catch (err) {
+                console.warn('No se pudo leer localStorage:', err);
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    highScore: state.highScore,
+                    soundEnabled: state.soundEnabled
+                }));
+            } catch (err) {
+                // Ignoramos si el navegador restringe el almacenamiento
+            }
+        }
+
+        function updateHighScoreBadge() {
+            if (state.highScore > 0) {
+                el.startHighscoreText.textContent = `Récord: ${state.highScore} / ${QUESTIONS_PER_GAME * POINTS_PER_CORRECT} pts`;
+                el.startHighscore.classList.add('is-visible');
+            } else {
+                el.startHighscore.classList.remove('is-visible');
+            }
+        }
+
+        /* =========================================================
+           5. SONIDOS CON WEB AUDIO API (SIN ARCHIVOS EXTERNOS)
+           ========================================================= */
+        function playSound(kind) {
+            if (!state.soundEnabled) return;
+            try {
+                if (!state.audioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    state.audioCtx = new AudioCtx();
+                }
+                if (state.audioCtx.state === 'suspended') {
+                    state.audioCtx.resume();
+                }
+                const now = state.audioCtx.currentTime;
+
+                const tone = (freq, start, duration, type = 'triangle', peak = 0.1) => {
+                    const osc = state.audioCtx.createOscillator();
+                    const gain = state.audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(peak, start + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+                    osc.connect(gain);
+                    gain.connect(state.audioCtx.destination);
+                    osc.start(start);
+                    osc.stop(start + duration + 0.01);
+                };
+
+                if (kind === 'correct') {
+                    tone(523.25, now, 0.18, 'triangle', 0.11); // Do5
+                    tone(659.25, now + 0.08, 0.22, 'triangle', 0.11); // Mi5
+                    tone(783.99, now + 0.16, 0.3, 'triangle', 0.12); // Sol5
+                    if (state.streak >= 3) {
+                        tone(1046.5, now + 0.24, 0.34, 'sine', 0.1); // Extra Do6
+                    }
+                } else if (kind === 'wrong') {
+                    tone(246.94, now, 0.18, 'sine', 0.09); // Si3 suave
+                    tone(196.0, now + 0.12, 0.26, 'sine', 0.09); // Sol3 suave
+                } else if (kind === 'start') {
+                    tone(392.0, now, 0.14, 'triangle', 0.1);
+                    tone(523.25, now + 0.09, 0.16, 'triangle', 0.1);
+                    tone(659.25, now + 0.18, 0.28, 'triangle', 0.11);
+                } else if (kind === 'finish') {
+                    tone(523.25, now, 0.18, 'triangle', 0.11);
+                    tone(659.25, now + 0.1, 0.18, 'triangle', 0.11);
+                    tone(783.99, now + 0.2, 0.2, 'triangle', 0.12);
+                    tone(1046.5, now + 0.32, 0.45, 'triangle', 0.13);
+                } else if (kind === 'tap') {
+                    tone(460, now, 0.07, 'sine', 0.05);
+                }
+            } catch (err) {
+                console.warn('Audio no disponible:', err);
+            }
+        }
+
+        function updateSoundIcon() {
+            el.soundIconOn.style.display = state.soundEnabled ? 'block' : 'none';
+            el.soundIconOff.style.display = state.soundEnabled ? 'none' : 'block';
+            el.btnSound.setAttribute('aria-pressed', String(!state.soundEnabled));
+        }
+
+        /* =========================================================
+           6. CONFETI RESPONSIVO EN CANVAS
+           ========================================================= */
+        function resizeCanvas() {
+            if (!el.canvas) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            confetti.width = window.innerWidth;
+            confetti.height = window.innerHeight;
+            el.canvas.width = Math.floor(confetti.width * dpr);
+            el.canvas.height = Math.floor(confetti.height * dpr);
+            if (!confetti.ctx) confetti.ctx = el.canvas.getContext('2d');
+            confetti.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function spawnConfetti(count = 65, originYRatio = 0.42) {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+            resizeCanvas();
+            const colors = ['#fde047', '#fb7185', '#34d399', '#38bdf8', '#a78bfa', '#fb923c'];
+            const originX = confetti.width / 2;
+            const originY = Math.min(confetti.height * originYRatio, 380);
+
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 3.5 + Math.random() * 8.5;
+                confetti.particles.push({
+                    x: originX + (Math.random() - 0.5) * 140,
+                    y: originY + (Math.random() - 0.5) * 35,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 6,
+                    size: 6 + Math.random() * 7,
+                    color: colors[i % colors.length],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 14,
+                    gravity: 0.24 + Math.random() * 0.08,
+                    life: 1,
+                    decay: 0.008 + Math.random() * 0.006,
+                    round: i % 3 === 0
+                });
+            }
+
+            if (!confetti.rafId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            if (!confetti.ctx) return;
+            confetti.ctx.clearRect(0, 0, confetti.width, confetti.height);
+
+            for (let i = confetti.particles.length - 1; i >= 0; i--) {
+                const p = confetti.particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.99;
+                p.rot += p.vRot;
+                p.life -= p.decay;
+
+                if (p.life <= 0 || p.y > confetti.height + 24) {
+                    confetti.particles.splice(i, 1);
+                    continue;
+                }
+
+                confetti.ctx.save();
+                confetti.ctx.globalAlpha = Math.max(0, p.life);
+                confetti.ctx.translate(p.x, p.y);
+                confetti.ctx.rotate((p.rot * Math.PI) / 180);
+                confetti.ctx.fillStyle = p.color;
+                if (p.round) {
+                    confetti.ctx.beginPath();
+                    confetti.ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    confetti.ctx.fill();
+                } else {
+                    confetti.ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+                }
+                confetti.ctx.restore();
+            }
+
+            if (confetti.particles.length > 0) {
+                confetti.rafId = requestAnimationFrame(animateConfetti);
+            } else {
+                confetti.rafId = null;
+                confetti.ctx.clearRect(0, 0, confetti.width, confetti.height);
+            }
+        }
+
+        /* =========================================================
+           7. UTILIDADES DE BARAJADO Y NAVEGACIÓN DE PANTALLAS
+           ========================================================= */
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /**
+         * Construye una baraja equilibrada de 12 preguntas tomando
+         * 3 preguntas aleatorias de cada una de las 4 categorías.
+         */
+        function buildBalancedDeck() {
+            const categories = ['vocab', 'prepositions', 'past', 'emojis'];
+            const selected = [];
+            categories.forEach((cat) => {
+                const pool = shuffle(QUESTION_BANK.filter((q) => q.category === cat));
+                selected.push(...pool.slice(0, 3));
+            });
+            return shuffle(selected);
+        }
+
+        function switchScreen(name) {
+            state.activeScreen = name;
+            el.screenStart.classList.toggle('is-active', name === 'start');
+            el.screenGame.classList.toggle('is-active', name === 'game');
+            el.screenResults.classList.toggle('is-active', name === 'results');
+            el.btnHome.style.display = name === 'start' ? 'none' : 'inline-flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================
+           8. LÓGICA DE PARTIDA Y RENDERIZADO DE PREGUNTAS
+           ========================================================= */
+        function startGame() {
+            state.deck = buildBalancedDeck();
+            state.index = 0;
+            state.score = 0;
+            state.streak = 0;
+            state.bestStreak = 0;
+            state.correctCount = 0;
+            state.answered = false;
+            state.history = [];
+
+            updateHUD(false);
+            switchScreen('game');
+            renderQuestion();
+            playSound('start');
+        }
+
+        function updateHUD(bumpScore = false) {
+            el.hudScore.textContent = String(state.score);
+            el.hudStreak.textContent = String(state.streak);
+            el.streakPill.classList.toggle('is-hot', state.streak >= 2);
+
+            const stepNumber = Math.min(state.index + 1, QUESTIONS_PER_GAME);
+            el.hudProgressText.textContent = `${stepNumber}/${QUESTIONS_PER_GAME}`;
+            el.progressBarRole.setAttribute('aria-valuenow', String(stepNumber));
+
+            // Barra de progreso fluida: muestra la pregunta actual o 100% al completarla
+            const completedRatio = state.answered
+                ? ((state.index + 1) / QUESTIONS_PER_GAME) * 100
+                : (state.index / QUESTIONS_PER_GAME) * 100;
+            el.hudProgressFill.style.width = `${Math.max(8, Math.round(completedRatio))}%`;
+
+            if (bumpScore) {
+                [el.scorePill, el.streakPill].forEach((node) => {
+                    node.classList.remove('bump');
+                    void node.offsetWidth;
+                    node.classList.add('bump');
+                });
+                const chip = document.createElement('span');
+                chip.className = 'score-float';
+                chip.textContent = `+${POINTS_PER_CORRECT}`;
+                el.scorePill.appendChild(chip);
+                chip.addEventListener('animationend', () => chip.remove());
+            }
+        }
+
+        function renderPromptWithBlank(text, filledWord = null, status = null) {
+            el.qText.innerHTML = '';
+            const parts = text.split('___');
+            if (parts.length === 1) {
+                el.qText.textContent = text;
+                return;
+            }
+            el.qText.appendChild(document.createTextNode(parts[0]));
+
+            const slot = document.createElement('span');
+            slot.className = 'blank-slot';
+            slot.id = 'blank-slot';
+            if (filledWord) {
+                slot.textContent = filledWord;
+                slot.classList.add(status === 'correct' ? 'is-filled-correct' : 'is-filled-reveal');
+            } else {
+                slot.textContent = '______';
+            }
+            el.qText.appendChild(slot);
+
+            el.qText.appendChild(document.createTextNode(parts.slice(1).join('___')));
+        }
+
+        function renderQuestion() {
+            const q = state.deck[state.index];
+            if (!q) return;
+
+            state.answered = false;
+            state.currentOptions = shuffle(q.options);
+
+            // Actualizar categoría y progreso
+            el.qCategory.textContent = CATEGORY_LABELS[q.category] || q.category;
+            el.qCategory.setAttribute('data-cat', q.category);
+            updateHUD(false);
+
+            // Renderizar apoyo visual (diagrama SVG de preposiciones o emojis)
+            if (q.prepDiagram) {
+                el.qVisual.innerHTML = getPrepositionSVG(q.prepDiagram);
+            } else {
+                el.qVisual.innerHTML = '';
+                const em = document.createElement('div');
+                em.className = 'emoji-spotlight';
+                em.textContent = q.emojis || '✨';
+                el.qVisual.appendChild(em);
+            }
+
+            // Enunciado con hueco dinámico
+            renderPromptWithBlank(q.prompt);
+
+            // Ocultar feedback anterior
+            el.feedbackWrapper.classList.remove('is-open');
+            el.feedbackWrapper.setAttribute('aria-hidden', 'true');
+
+            // Crear los 4 botones grandes con letras A/B/C/D
+            const letters = ['A', 'B', 'C', 'D'];
+            el.optionsGrid.innerHTML = '';
+
+            state.currentOptions.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn';
+                btn.dataset.index = String(idx);
+                btn.dataset.value = optionText;
+
+                const keySpan = document.createElement('span');
+                keySpan.className = 'option-key';
+                keySpan.textContent = letters[idx];
+
+                const labelSpan = document.createElement('span');
+                labelSpan.className = 'option-label';
+                labelSpan.textContent = optionText;
+                labelSpan.setAttribute('lang', 'en');
+
+                const statusSpan = document.createElement('span');
+                statusSpan.className = 'option-status';
+                statusSpan.setAttribute('aria-hidden', 'true');
+
+                btn.appendChild(keySpan);
+                btn.appendChild(labelSpan);
+                btn.appendChild(statusSpan);
+
+                btn.addEventListener('click', () => handleAnswer(optionText, btn));
+                el.optionsGrid.appendChild(btn);
+            });
+
+            // Reanimar tarjeta al cambiar de pregunta
+            [el.qVisual, el.qText, el.optionsGrid].forEach((node) => {
+                node.classList.remove('animate-question');
+                void node.offsetWidth;
+                node.classList.add('animate-question');
+            });
+
+            el.btnNextLabel.textContent = state.index === QUESTIONS_PER_GAME - 1 ? 'See Results' : 'Next';
+        }
+
+        function setStatusIcon(btn, isOk) {
+            const box = btn.querySelector('.option-status');
+            if (!box) return;
+            box.innerHTML = isOk
+                ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+                : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+        }
+
+        function handleAnswer(chosen, clickedBtn) {
+            if (state.answered) return;
+            const q = state.deck[state.index];
+            if (!q) return;
+
+            state.answered = true;
+            const isCorrect = chosen === q.answer;
+
+            // Guardar en el historial para el repaso final
+            state.history.push({
+                prompt: q.prompt,
+                emojis: q.emojis || '',
+                chosen,
+                answer: q.answer,
+                hint: q.hint,
+                isCorrect
+            });
+
+            // Bloquear y colorear los 4 botones
+            const buttons = el.optionsGrid.querySelectorAll('.option-btn');
+            buttons.forEach((btn) => {
+                btn.disabled = true;
+                const val = btn.dataset.value;
+                if (val === q.answer) {
+                    btn.classList.add('is-correct');
+                    setStatusIcon(btn, true);
+                } else if (btn === clickedBtn && !isCorrect) {
+                    btn.classList.add('is-wrong');
+                    setStatusIcon(btn, false);
+                } else {
+                    btn.classList.add('is-dimmed');
+                }
+            });
+
+            // Rellenar visualmente el hueco si la frase lo tiene
+            renderPromptWithBlank(q.prompt, q.answer, isCorrect ? 'correct' : 'reveal');
+
+            if (isCorrect) {
+                state.score += POINTS_PER_CORRECT;
+                state.streak += 1;
+                state.correctCount += 1;
+                if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+
+                updateHUD(true);
+                playSound('correct');
+                if (state.streak >= 3) {
+                    spawnConfetti(32, 0.36);
+                }
+
+                const praise = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+                const streakNote = state.streak >= 2 ? ` ¡Racha de ${state.streak} seguidas!` : '';
+                el.feedbackBox.className = 'feedback-box is-correct';
+                el.feedbackIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                el.feedbackTitle.textContent = praise;
+                el.feedbackDetail.textContent = `Correct: "${q.answer}".${streakNote}`;
+            } else {
+                state.streak = 0;
+                updateHUD(false);
+                playSound('wrong');
+
+                el.feedbackBox.className = 'feedback-box is-wrong';
+                el.feedbackIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+                el.feedbackTitle.textContent = `Good try! Correct answer: "${q.answer}"`;
+                el.feedbackDetail.textContent = `Mini-pista: ${q.hint}`;
+            }
+
+            el.feedbackWrapper.classList.add('is-open');
+            el.feedbackWrapper.setAttribute('aria-hidden', 'false');
+        }
+
+        function goNext() {
+            if (!state.answered) return;
+            playSound('tap');
+            if (state.index < QUESTIONS_PER_GAME - 1) {
+                state.index += 1;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        /* =========================================================
+           9. PANTALLA FINAL Y REPASO DE RESPUESTAS
+           ========================================================= */
+        function animateScoreCount(target) {
+            const duration = 680;
+            const start = performance.now();
+            function tick(now) {
+                const t = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - t, 3);
+                el.resultsScore.textContent = String(Math.round(target * eased));
+                if (t < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        function showResults() {
+            switchScreen('results');
+
+            const maxScore = QUESTIONS_PER_GAME * POINTS_PER_CORRECT;
+            const accuracy = Math.round((state.correctCount / QUESTIONS_PER_GAME) * 100);
+            const isNewRecord = state.score > state.highScore;
+
+            if (isNewRecord) {
+                state.highScore = state.score;
+                saveData();
+                updateHighScoreBadge();
+            }
+            el.newRecordBanner.classList.toggle('is-visible', isNewRecord && state.score > 0);
+
+            // Valoración en estrellas y mensaje personalizado según resultado
+            let starsEarned = 1;
+            let title = 'Keep Practicing!';
+            let subtitle = '¡Buen intento! Repasa las mini-pistas de abajo y vuelve a intentarlo para subir tu récord.';
+
+            if (state.score === maxScore) {
+                starsEarned = 3;
+                title = 'Legendary Champion!';
+                subtitle = '¡Pleno absoluto (12/12)! Dominas genial el vocabulario, las preposiciones y el pasado en inglés.';
+            } else if (state.score >= 90) {
+                starsEarned = 3;
+                title = 'Amazing Explorer!';
+                subtitle = '¡Espectacular resultado! Tu nivel de inglés en esta misión ha sido sobresaliente.';
+            } else if (state.score >= 60) {
+                starsEarned = 2;
+                title = 'Great Adventure!';
+                subtitle = '¡Muy bien hecho! Ya aciertas la mayoría y estás muy cerca de conseguir las 3 estrellas.';
+            }
+
+            el.resultsTitle.textContent = title;
+            el.resultsSubtitle.textContent = subtitle;
+            el.summaryCorrect.textContent = `${state.correctCount}/${QUESTIONS_PER_GAME}`;
+            el.summaryStreak.textContent = String(state.bestStreak);
+            el.summaryAccuracy.textContent = `${accuracy}%`;
+
+            // Animar estrellas secuencialmente
+            [el.star1, el.star2, el.star3].forEach((star, i) => {
+                star.classList.remove('is-earned');
+                if (i < starsEarned) {
+                    setTimeout(() => star.classList.add('is-earned'), 160 + i * 190);
+                }
+            });
+
+            animateScoreCount(state.score);
+            playSound('finish');
+            spawnConfetti(starsEarned >= 2 ? 95 : 40, 0.35);
+
+            // Construir lista desplegable de repaso
+            el.reviewList.classList.remove('is-open');
+            el.btnReviewToggle.setAttribute('aria-expanded', 'false');
+            el.reviewList.innerHTML = '';
+
+            state.history.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = `review-item ${item.isCorrect ? 'ok' : 'ko'}`;
+
+                const qLine = document.createElement('div');
+                qLine.className = 'review-q';
+                qLine.textContent = `${idx + 1}. ${item.isCorrect ? '✅' : '❌'} ${item.prompt.replace('___', item.answer)}`;
+
+                const aLine = document.createElement('div');
+                aLine.className = 'review-a';
+                if (item.isCorrect) {
+                    aLine.textContent = `Tu respuesta: "${item.chosen}" (+10 pts)`;
+                } else {
+                    aLine.textContent = `Elegiste: "${item.chosen}" · Correcta: "${item.answer}". Pista: ${item.hint}`;
+                }
+
+                div.appendChild(qLine);
+                div.appendChild(aLine);
+                el.reviewList.appendChild(div);
+            });
+        }
+
+        /* =========================================================
+           10. ATAJOS DE TECLADO E INICIALIZACIÓN SEGURA
+           ========================================================= */
+        function handleKeydown(event) {
+            if (state.activeScreen === 'start' && event.key === 'Enter') {
+                event.preventDefault();
+                startGame();
+                return;
+            }
+            if (state.activeScreen === 'results' && event.key === 'Enter') {
+                event.preventDefault();
+                startGame();
+                return;
+            }
+            if (state.activeScreen !== 'game') return;
+
+            if (!state.answered) {
+                const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+                const idx = keyMap[event.key.toLowerCase()];
+                if (idx !== undefined) {
+                    const targetBtn = el.optionsGrid.querySelector(`button[data-index="${idx}"]`);
+                    if (targetBtn && !targetBtn.disabled) {
+                        event.preventDefault();
+                        targetBtn.click();
+                    }
+                }
+            } else if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                goNext();
+            }
+        }
+
+        window.addEventListener('load', () => {
+            try {
+                loadSavedData();
+                updateSoundIcon();
+                updateHighScoreBadge();
+                resizeCanvas();
+
+                el.btnPlay.addEventListener('click', startGame);
+                el.btnPlayAgain.addEventListener('click', startGame);
+                el.btnNext.addEventListener('click', goNext);
+
+                el.btnHome.addEventListener('click', () => {
+                    playSound('tap');
+                    updateHighScoreBadge();
+                    switchScreen('start');
+                });
+
+                el.btnSound.addEventListener('click', () => {
+                    state.soundEnabled = !state.soundEnabled;
+                    updateSoundIcon();
+                    saveData();
+                    if (state.soundEnabled) playSound('tap');
+                });
+
+                el.btnReviewToggle.addEventListener('click', () => {
+                    const isOpen = el.reviewList.classList.toggle('is-open');
+                    el.btnReviewToggle.setAttribute('aria-expanded', String(isOpen));
+                });
+
+                window.addEventListener('resize', resizeCanvas);
+                document.addEventListener('keydown', handleKeydown);
+            } catch (error) {
+                console.error('Error al iniciar English Challenge Quest:', error);
+            }
+        });
+    </script>
+</body>
+</html>
